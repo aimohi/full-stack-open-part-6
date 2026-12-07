@@ -1,16 +1,19 @@
 import { useAnecdotes } from '../hooks/useAnecdotes' 
+import useNotify from '../hooks/useNotify'
 
 const AnecdoteForm = () => {
     const { addAnecdote } = useAnecdotes()
-  const onCreate = (event) => {
+    const { showNotification } = useNotify()
+  const onCreate = async (event) => {
     event.preventDefault()
       const content = event.target.anecdote.value
-      if (content.length < 5) {
-          alert('Anecdote must be at least 5 characters long')
-          return
+      try {
+          await addAnecdote(content)
+          showNotification(`anecdote '${content}' created`)
       }
-
-      addAnecdote(content)
+      catch (error) {
+          showNotification(`too short anecdote, must have length 5 or more`)
+      }
     event.target.reset()
   }
 

@@ -1,27 +1,27 @@
 {
   "anecdotes": [
     {
-      "id": "875e1035-91aa-456c-a077-e2595f4fdaf3",
+      "id": "3b1bcd5a-ccdf-47cc-90e7-02a98ece0061",
       "content": "Make it work, then make it fast",
       "votes": 0
     },
     {
-      "id": "f61ccd56-57c1-4c23-8c8c-a17bd856a97c",
+      "id": "4790d40f-40a2-4f9f-8cfc-95290ff84e3d",
       "content": "There are two hard things in computer science",
       "votes": 3
     },
     {
-      "id": "f3398139-aa42-46f8-abc6-2411e470ce6c",
+      "id": "5446bde1-809c-44e3-940c-52e184a47261",
       "content": "Untested code is broken code",
-      "votes": 4
+      "votes": 3
     },
     {
-      "id": "f414f5b7-0a20-47cf-ac07-1021a65b81d3",
+      "id": "eeccd038-db91-4fa8-8b11-3ac201849028",
       "content": "Simplicity is the ultimate sophistication",
       "votes": 5
     },
     {
-      "id": "c90c08f2-9fa1-4284-b2fb-2d3537be433a",
+      "id": "a9b20f01-ab33-4bc7-8f45-4cef80a463c1",
       "content": "Real artists ship code",
       "votes": 7
     }

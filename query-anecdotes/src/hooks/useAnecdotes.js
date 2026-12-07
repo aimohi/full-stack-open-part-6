@@ -32,7 +32,7 @@ export const useAnecdotes = () => {
         anecdotes: result.data,
         isPending: result.isPending,
         isError: result.isError,
-        addAnecdote: (content) => newMutation.mutate(content),
+        addAnecdote: (content) => newMutation.mutateAsync(content),
         addVote: (anecdote) => addVoteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 })
     }
 }

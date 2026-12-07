@@ -14,13 +14,9 @@ const AnecdoteList = () => {
         remove(id)
         setNotification(`you deleted '${anecdotes.find((a) => a.id === id).content}'`, 5)
     }
-    const filteredAnecdotes = anecdotes.filter((anecdote) =>
-        anecdote.content.toLowerCase().includes(filter.toLowerCase())
-    )
-    const sortedAnecdotes = [...filteredAnecdotes].toSorted((a, b) => b.votes - a.votes)
     return (
         <div>
-            {sortedAnecdotes.map((anecdote) => (
+            {anecdotes.map((anecdote) => (
                 <div key={anecdote.id}>
                     <div>{anecdote.content}</div>
                     <div>

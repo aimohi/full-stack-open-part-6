@@ -50,10 +50,19 @@ const useAnecdoteStore = create((set) => ({
             }))
         }
     },
+    filteredAnecdotes: () => {
+        const { anecdotes, filter } = useAnecdoteStore.getState()
+        let result = anecdotes
+        if (filter) {
+            result = anecdotes.filter(anecdote => anecdote.content.toLowerCase().includes(filter.toLowerCase()))
+        }
+        return result.sort((a, b) => b.votes - a.votes)
+    }
 }))
 
 
-export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes)
+export const useAnecdotes = () => useAnecdoteStore((state) => state.filteredAnecdotes())
 export const useAnecdoteFilter = () => useAnecdoteStore((state) => state.filter)
 export const useAnecdoteActions = () => useAnecdoteStore((state) => state.actions)
 
+export default useAnecdoteStore

@@ -1,18 +1,22 @@
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
+import { getAnecdotes } from './requests'
+import { useAnecdotes } from './hooks/useAnecdotes' 
 
 const App = () => {
-  const handleVote = (anecdote) => {
-    console.log('vote')
-  }
+    const { anecdotes, isPending, isError, addVote } = useAnecdotes() 
+    const handleVote = (anecdote) => {
+        addVote(anecdote)
+    }
 
-  const anecdotes = [
-    {
-      content: 'If it hurts, do it more often',
-      id: '47145',
-      votes: 0,
-    },
-  ]
+    if (isError) {
+        return <div>anecdote service not available due to problems in server</div>
+    }
+
+    if (isPending) {
+        return <div>loading data...</div>
+    }
+
 
   return (
     <div>

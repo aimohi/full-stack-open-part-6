@@ -42,8 +42,8 @@ describe('Anecdote Store', () => {
         await act(async () => {
             await result.current.initialize()
         })
-        const sortedAnecdotes = useAnecdoteStore.getState().filteredAnecdotes()
-        expect(sortedAnecdotes).toEqual([
+        const anecdotesInStore = useAnecdoteStore.getState().anecdotes
+        expect(anecdotesInStore).toEqual([
             { content: 'Test anecdote 2', id: '2', votes: 5 },
             { content: 'Test anecdote 1', id: '1', votes: 2 },
             { content: 'Test anecdote 3', id: '3', votes: 1 }
@@ -61,10 +61,15 @@ describe('Anecdote Store', () => {
             await result.current.initialize()
         })
         act(() => {
-            result.current.setFilter('another')
+            result.current.setFilter('Test')
         })
-        const filteredAnecdotes = useAnecdoteStore.getState().filteredAnecdotes()
-        expect(filteredAnecdotes).toEqual([{ content: 'Another anecdote', id: '2', votes: 5 }])
+        const filteredAnecdotes = useAnecdoteStore.getState().anecdotes.filter(a =>
+            a.content.toLowerCase().includes(useAnecdoteStore.getState().filter.toLowerCase())
+        )
+        expect(filteredAnecdotes).toEqual([
+            { content: 'Test anecdote 1', id: '1', votes: 2 },
+            { content: 'Test anecdote 3', id: '3', votes: 1 }
+        ])
     })
     it('increments votes for an anecdote correctly', async () => {
         const mockAnecdotes = [

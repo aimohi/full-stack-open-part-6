@@ -4,6 +4,11 @@ import { useNotificationActions } from "./../notificationStore"
 const AnecdoteList = () => {
     const anecdotes = useAnecdotes()
     const filter = useAnecdoteFilter()
+    const filteredAnecdotes = filter
+        ? anecdotes.filter(anecdote =>
+            anecdote.content.toLowerCase().includes(filter.toLowerCase())
+        )
+        : anecdotes
     const { voteForAnecdote, remove } = useAnecdoteActions()
     const { setNotification } = useNotificationActions()
     const vote = (id) => {
@@ -16,7 +21,7 @@ const AnecdoteList = () => {
     }
     return (
         <div>
-            {anecdotes.map((anecdote) => (
+            {filteredAnecdotes.map((anecdote) => (
                 <div key={anecdote.id}>
                     <div>{anecdote.content}</div>
                     <div>
